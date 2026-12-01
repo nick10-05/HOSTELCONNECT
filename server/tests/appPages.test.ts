@@ -20,6 +20,7 @@ describe("isAppPage", () => {
     "/structure",
     "/students",
     "/students/new",
+    "/students/import",
     "/students/12",
     "/rejoin-requests",
     "/complaints",

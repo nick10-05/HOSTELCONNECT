@@ -116,6 +116,23 @@ describe("StudentsPage", () => {
     expect(address()).toBe("/students/7");
   });
 
+  it("downloads the students the list shows, and links to the import", async () => {
+    fakeServer(() => ({ items: [asha], total: 1 }));
+    renderAt();
+    await screen.findByText("1 student");
+    const download = screen.getByRole("link", { name: "Download" });
+    expect(download).toHaveAttribute("href", "/api/students/export?status=active");
+    expect(download).toHaveAttribute("download");
+    expect(screen.getByRole("link", { name: "Import" })).toHaveAttribute("href", "/students/import");
+  });
+
+  it("downloads former or all students when the list shows them", async () => {
+    fakeServer(() => ({ items: [esha], total: 1 }));
+    renderAt("/students?status=all");
+    await screen.findByText("1 student");
+    expect(screen.getByRole("link", { name: "Download" })).toHaveAttribute("href", "/api/students/export?status=all");
+  });
+
   it("searches when the owner submits, and keeps the search in the address", async () => {
     const server = fakeServer(() => ({ items: [asha], total: 1 }));
     const user = renderAt();

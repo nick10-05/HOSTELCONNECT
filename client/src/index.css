@@ -376,3 +376,21 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Printing the imported students' logins (owner/ImportStudentsPage.tsx): only the list,
+   in black on white, whatever the theme. */
+@media print {
+  body:has(.hc-print-area) * {
+    visibility: hidden;
+  }
+  .hc-print-area,
+  .hc-print-area * {
+    visibility: visible;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  .hc-print-area {
+    position: absolute;
+    inset: 0 0 auto 0;
+  }
+}

@@ -26,6 +26,7 @@ import { rejoinRouter } from "./routes/rejoin";
 import { returnPollsRouter } from "./routes/returnPolls";
 import { settingsRouter } from "./routes/settings";
 import { structureRouter } from "./routes/structure";
+import { studentImportRouter } from "./routes/studentImport";
 import { studentsRouter } from "./routes/students";
 import type { ComplaintLimits } from "./services/complaints";
 import type { UsageLimits } from "./services/usage";
@@ -127,6 +128,8 @@ export function createApp({
   app.use("/api", signupRouter({ db, jwtSecret, secureCookies: production, signupsOpen: signupsOn }));
   app.use("/api", hostelsRouter({ db, jwtSecret }));
   app.use("/api", structureRouter({ db, jwtSecret, mailer }));
+  // Before studentsRouter, so /students/export is not taken for a student's id.
+  app.use("/api", studentImportRouter({ db, jwtSecret }));
   app.use("/api", studentsRouter({ db, jwtSecret }));
   app.use("/api", rejoinRouter({ db, jwtSecret }));
   app.use("/api", notificationsRouter({ db, jwtSecret }));

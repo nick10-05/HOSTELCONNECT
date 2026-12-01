@@ -55,7 +55,8 @@ can reach everyone) and removes what failed:
 - Students: admission with an individual temporary password, directory and search,
   transfers with history, move-out, reactivation, password reset (a new temporary
   password, shown once), editing a student's details and monthly fee (the joining date
-  stays as admitted), a CSV import for the first 200.
+  stays as admitted), a spreadsheet import (check first, then all or nothing, with a
+  printable sheet of logins) and a spreadsheet download of current or former students.
 - Complaints: filters, priority, status changes with a timeline, one-way notes.
 - Announcements: publish, edit, pin, mark urgent, delete.
 - Return polls after holidays ("Back after Dussehra?"): who has returned, who has not,
@@ -187,7 +188,9 @@ The full reasoning is in [`docs/decisions.md`](docs/decisions.md).
 
 - Two roles, checked on every request; every student query is filtered by the student's
   own id, and another student's record answers 404, not 403, so ids cannot be probed.
-- Individual temporary passwords, shown once and changed at first login; bcrypt cost 12.
+- Individual temporary passwords, shown once and changed at first login; bcrypt cost 12
+  (cost 6 for the spreadsheet import's random temporary passwords, so 300 students take
+  about a second; each is replaced at cost 12 at first login).
 - The app's database role cannot drop or truncate tables; migrations use a separate
   credential that is not on the server.
 - Parameterised SQL only; Zod on every body and query; same-origin check on every write.

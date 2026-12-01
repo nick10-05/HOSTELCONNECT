@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ApiError } from "../api/client";
+import { exportUrl } from "../api/studentImport";
 import { getStructure, type Building } from "../api/structure";
 import { listStudents, type DirectoryQuery, type StudentListItem } from "../api/students";
 import { Alert, buttonClass, EmptyState } from "../ui";
-import { ChevronRightIcon, PlusIcon, SearchIcon, UsersIcon } from "../ui/icons";
+import { ChevronRightIcon, DownloadIcon, PlusIcon, SearchIcon, UploadIcon, UsersIcon } from "../ui/icons";
 import { Avatar, FilterPanel, listClass, ListSkeleton, PageHeader, Pager, SelectField } from "../ui/ListParts";
 import { categoryLabel, formatDate, placeText } from "./format";
 import { inputClass } from "./styles";
@@ -95,10 +96,26 @@ export function StudentsPage() {
       <PageHeader
         title="Students"
         action={
-          <Link to="/students/new" className={buttonClass("primary")}>
-            <PlusIcon size={18} />
-            Admit
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            {/* A plain link: the browser downloads the file. Former students too when the
+                list shows them. */}
+            <a
+              href={exportUrl(query.status === "former" || query.status === "all" ? query.status : "active")}
+              download
+              className={buttonClass("secondary")}
+            >
+              <DownloadIcon size={18} />
+              Download
+            </a>
+            <Link to="/students/import" className={buttonClass("secondary")}>
+              <UploadIcon size={18} />
+              Import
+            </Link>
+            <Link to="/students/new" className={buttonClass("primary")}>
+              <PlusIcon size={18} />
+              Admit
+            </Link>
+          </div>
         }
       />
 

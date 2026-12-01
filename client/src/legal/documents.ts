@@ -150,7 +150,7 @@ export const PRIVACY: LegalDocument = {
       heading: "4. Who can see it",
       blocks: [
         { list: [
-          "The hostel's owner sees the information of their own hostel's students.",
+          "The hostel's owner sees the information of their own hostel's students, and can download it as a spreadsheet; a downloaded copy is on the owner's own device, and keeping it safe is the owner's responsibility.",
           "A student sees their own details, fees, complaints and their hostel's notices, not other students' information.",
           "No hostel can see another hostel's information; the database itself keeps each hostel's records apart.",
           "We look at a hostel's information only to keep the service running, fix a problem the owner reports, or when the law requires it.",

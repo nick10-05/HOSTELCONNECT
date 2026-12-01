@@ -18,6 +18,7 @@ import { AnnouncementsPage } from "./owner/AnnouncementsPage";
 import { ComplaintPage } from "./owner/ComplaintPage";
 import { ComplaintsPage } from "./owner/ComplaintsPage";
 import { DashboardPage } from "./owner/DashboardPage";
+import { ImportStudentsPage } from "./owner/ImportStudentsPage";
 import { FeesPage } from "./owner/FeesPage";
 import { FoodCountsPage } from "./owner/FoodCountsPage";
 import { GoogleSignIn } from "./owner/GoogleSignIn";
@@ -218,6 +219,7 @@ export function App() {
                 <Route path="/structure" element={<StructurePage />} />
                 <Route path="/students" element={<StudentsPage />} />
                 <Route path="/students/new" element={<AdmitStudentPage />} />
+                <Route path="/students/import" element={<ImportStudentsPage />} />
                 <Route path="/students/:id" element={<StudentProfilePage />} />
                 <Route path="/rejoin-requests" element={<RejoinRequestsPage />} />
                 <Route path="/complaints" element={<ComplaintsPage />} />

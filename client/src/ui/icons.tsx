@@ -81,6 +81,8 @@ export const FilterIcon = make(
   "FilterIcon",
 );
 export const PlusIcon = make(<path d="M12 5v14M5 12h14" />, "PlusIcon");
+export const DownloadIcon = make(<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />, "DownloadIcon");
+export const UploadIcon = make(<path d="M12 16V5M7 9.5l5-5 5 5M5 20h14" />, "UploadIcon");
 export const ChevronRightIcon = make(<path d="m9 6 6 6-6 6" />, "ChevronRightIcon");
 export const ChevronLeftIcon = make(<path d="m15 6-6 6 6 6" />, "ChevronLeftIcon");
 export const CloseIcon = make(<path d="M6 6l12 12M18 6 6 18" />, "CloseIcon");
