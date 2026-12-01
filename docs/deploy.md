@@ -323,6 +323,17 @@ against the whole limit. The owner sees their share on the dashboard.
 
 ## Importing a hostel's register (multi-tenant phase 5b)
 
+Owners import their own students: Students → Import on the website. They download the
+empty template, fill it in, save it as CSV UTF-8 and upload it. The site checks the
+whole file first and saves nothing until every row is right, then imports all of it at
+once and shows the logins once, to print. Students → Download gives them the same
+columns back for current, former or all students. Each import and download is logged
+as one line (hostel, owner, how many); names and phone numbers never go in the log.
+A few hundred students take up to a minute to import on the free plan.
+
+The command line below is for the operator, for a register sent in by an owner. It
+only runs against the local database for now.
+
 The import goes into one hostel, named by its address (its slug), on behalf of its one
 owner, within its limits. From `server/`, with `DATABASE_URL` set to the app's
 connection:

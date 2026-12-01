@@ -8,6 +8,8 @@ export class ApiError extends Error {
     // The server's error code (design doc, section 5), e.g. "invalid_credentials".
     readonly code: string,
     message: string,
+    // The whole answer, for refusals that carry more than a message (the import's problems).
+    readonly body?: unknown,
   ) {
     super(message);
     this.name = "ApiError";
@@ -42,5 +44,6 @@ export async function apiFetch<T>(path: string, { method = "GET", body }: Option
     res.status,
     error?.code ?? `http_${res.status}`,
     error?.message ?? "Something went wrong. Please try again.",
+    data,
   );
 }

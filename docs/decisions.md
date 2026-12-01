@@ -101,11 +101,26 @@ and the students' history keeps its name. Because that cannot be undone, it need
 name and a 6-digit code sent to the owner's email (through Brevo), and every deletion is
 logged. A building or room someone lives in, or is booked into, still cannot be deleted.
 
+## 10. Owners import and download their own students
+
+A new owner with 150 students should not have to fill in 150 admission forms. Until now the bulk import was a command-line script that only I could run, which does not work for a platform where owners sign up on their own. Since 2026-12-01 the Students page has two buttons:
+
+- **Import:** the owner downloads an empty template, fills it in Excel, Google Sheets or WPS, saves it as CSV UTF-8 and uploads it. The site first checks the whole file against the hostel (emails already in use, beds taken, the hostel's limits) and saves nothing; every problem is listed by row. Only when the file is clean can the owner import it, all or nothing, and the logins are shown once, to print.
+- **Download:** the same columns back, for current, former or all students, so one format works both ways.
+
+The trade-offs I chose:
+
+- **CSV only, not .xlsx.** Reading Excel files needs another library, and the common one has had security problems. Excel and Google Sheets both save CSV in two clicks, and the page explains how.
+- **The same rules as the admission form.** Email, phone, parent's phone and the other required fields must all be filled in. Owners with incomplete registers have to collect the missing details first; I will relax a single field only if real owners keep running into it.
+- **Adding, not editing.** An upload only adds new students. Changing existing students stays on their profile, so a spreadsheet can never quietly overwrite someone.
+- **A lighter hash for the import's temporary passwords.** bcrypt at cost 12 takes about a quarter of a second per password, which for 300 students would block the free server for minutes. The import's temporary passwords are random (10 characters from 32), so they use cost 6; each student replaces theirs at first login with a password hashed at cost 12.
+- **The download holds every student's phone numbers.** Only the owner can download it, no browser or proxy may keep a copy, and each download is logged as one line (hostel, owner, how many) without names or numbers. Once the file is on the owner's computer, keeping it safe is the owner's responsibility, and the Privacy Policy says so.
+
 ## How it was built
 
 HostelConnect was developed through an iterative, step-by-step process. I made the architectural decisions, defined the requirements, selected the technology stack and decided the trade-offs based on the hostel's actual needs.
 
-Testing was an important part of the process. The project has 1,009 server tests and 317 client tests. New tests were not simply accepted because they passed. They were deliberately checked against planted bugs to confirm that they failed when the expected behaviour was broken. Afterward, the correct implementation was restored and the tests were run again.
+Testing was an important part of the process. The project has 1,621 server tests and 488 client tests. New tests were not simply accepted because they passed. They were deliberately checked against planted bugs to confirm that they failed when the expected behaviour was broken. Afterward, the correct implementation was restored and the tests were run again.
 
 Development was divided into manageable stages, with implementation, testing, verification and documentation handled incrementally. Decisions and their trade-offs are recorded in this document.
 

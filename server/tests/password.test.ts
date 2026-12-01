@@ -1,5 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { BCRYPT_COST, hashPassword, verifyPassword } from "../src/lib/password";
+import {
+  BCRYPT_COST,
+  TEMP_PASSWORD_BCRYPT_COST,
+  hashPassword,
+  hashTemporaryPassword,
+  verifyPassword,
+} from "../src/lib/password";
+import { generateTemporaryPassword } from "../src/lib/tempPassword";
+
+// The bulk import's temporary passwords: random, so a light cost is enough.
+describe("temporary password hashing", () => {
+  it("uses cost 6, and the same check as every other password", async () => {
+    expect(TEMP_PASSWORD_BCRYPT_COST).toBe(6);
+    const temporary = generateTemporaryPassword();
+    const hash = await hashTemporaryPassword(temporary);
+    expect(hash).toMatch(/^\$2[ab]\$06\$/);
+    expect(await verifyPassword(temporary, hash)).toBe(true);
+    expect(await verifyPassword(generateTemporaryPassword(), hash)).toBe(false);
+  });
+});
 
 // Cost 12 is deliberately slow (a few hundred ms per hash in pure JavaScript).
 describe("password hashing", { timeout: 20_000 }, () => {

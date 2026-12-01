@@ -8,7 +8,7 @@ const PAGES: RegExp[] = [
   /^\/$/,
   /^\/(login|signup|request-access|terms|privacy)$/,
   /^\/h\/[^/]+(\/(login|request-access))?$/,
-  /^\/(structure|students|students\/new|rejoin-requests|complaints|complaints\/new|announcements|return-polls|food-counts|fees|settings|notices)$/,
+  /^\/(structure|students|students\/new|students\/import|rejoin-requests|complaints|complaints\/new|announcements|return-polls|food-counts|fees|settings|notices)$/,
   /^\/(students|complaints|return-polls)\/\d+$/,
 ];
 

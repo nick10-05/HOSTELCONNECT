@@ -113,6 +113,11 @@ describe("readStudentsCsv", () => {
     expect(readStudentsCsv(HEADER).problems).toEqual([{ row: null, message: "The file has no students." }]);
   });
 
+  it("ignores the download's status and left_on columns, so a downloaded file uploads as it is", () => {
+    const text = [`${HEADER},status,left_on`, `${line({ name: "Downloaded Person" })},former,2025-06-30`].join("\n");
+    expect(rowsOf(text)[0].details.name).toBe("Downloaded Person");
+  });
+
   it("lists every problem by row and column, without repeating what was typed", () => {
     const dup = `dup-${randomUUID()}@example.com`;
     const { rows, problems } = readStudentsCsv(
